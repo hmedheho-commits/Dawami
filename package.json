@@ -1,0 +1,17 @@
+{
+  "name": "dawami-hr",
+  "version": "1.0.0",
+  "description": "منصة دَوامي — نظام سحابي متعدد الشركات لإدارة الحضور والانصراف والبصمة والموارد البشرية والرواتب (مشابه لنظام عراق سوفت HR Iraq)",
+  "main": "server/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "seed": "node server/seed.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^2.5.0",
+    "xlsx": "^0.18.5"
+  }
+}
