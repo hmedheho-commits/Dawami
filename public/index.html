@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دَوامي | نظام إدارة الحضور والانصراف والموارد البشرية السحابي</title>
+  <meta name="description" content="منصة دَوامي السحابية متعددة الشركات لإدارة الحضور والانصراف وأجهزة البصمة والشفتات والإجازات والرواتب بالدينار العراقي.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <!-- Auth Screen (shown when unauthenticated) -->
+  <main id="auth-screen" class="auth-screen" hidden>
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="currentColor"/>
+            <path d="M18 8C12.48 8 8 12.48 8 18s4.48 10 10 10 10-4.48 10-10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M18 12.5V18l4 2.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="25.5" cy="10.5" r="3" fill="#5eead4"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="auth-title">دَوامي السحابي</h1>
+          <p class="auth-subtitle">إدارة الحضور والبصمة والرواتب للشركات في العراق</p>
+        </div>
+      </div>
+
+      <div class="auth-tabs" role="tablist" aria-label="خيارات الدخول">
+        <button type="button" class="auth-tab active" data-auth-tab="login" role="tab" aria-selected="true">تسجيل الدخول</button>
+        <button type="button" class="auth-tab" data-auth-tab="register" role="tab" aria-selected="false">تسجيل شركة جديدة</button>
+      </div>
+
+      <form id="login-form" class="form-stack" novalidate>
+        <div class="field">
+          <label for="login-username">اسم المستخدم <span class="req">*</span></label>
+          <input type="text" id="login-username" name="username" autocomplete="username" autocorrect="off" autocapitalize="none" spellcheck="false" required data-error="login-user-err" placeholder="مثال: admin">
+          <div id="login-user-err" class="error-msg">يرجى إدخال اسم المستخدم.</div>
+        </div>
+        <div class="field">
+          <label for="login-password">كلمة المرور <span class="req">*</span></label>
+          <div class="pw-wrap">
+            <input type="password" id="login-password" name="password" autocomplete="current-password" required data-error="login-pw-err" placeholder="••••••••">
+            <button type="button" class="icon-btn pw-toggle" data-toggle-pw="login-password" aria-label="إظهار كلمة المرور" aria-pressed="false">إظهار</button>
+          </div>
+          <div id="login-pw-err" class="error-msg">يرجى إدخال كلمة المرور.</div>
+        </div>
+        <div id="login-api-error" class="form-alert" role="alert" hidden></div>
+        <button type="submit" class="btn btn-primary btn-block" id="login-submit">الدخول إلى لوحة التحكم</button>
+
+        <div class="demo-accounts">
+          <div class="demo-title">حسابات تجريبية سريعة (كلمة المرور: <code>Admin@123</code>)</div>
+          <div class="demo-chips">
+            <button type="button" class="chip-btn" data-demo-user="admin">مدير المنصة (SaaS)</button>
+            <button type="button" class="chip-btn" data-demo-user="dijla_admin">مدير شركة دجلة</button>
+            <button type="button" class="chip-btn" data-demo-user="hr">الموارد البشرية</button>
+            <button type="button" class="chip-btn" data-demo-user="basra_mgr">مدير فرع البصرة</button>
+          </div>
+        </div>
+      </form>
+
+      <form id="register-form" class="form-stack" hidden novalidate>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="reg-company">اسم الشركة <span class="req">*</span></label>
+            <input type="text" id="reg-company" name="company_name" required placeholder="شركة الرافدين للتقنية">
+          </div>
+          <div class="field">
+            <label for="reg-city">المحافظة</label>
+            <select id="reg-city" name="city">
+              <option>بغداد</option><option>البصرة</option><option>أربيل</option>
+              <option>الموصل</option><option>النجف</option><option>كربلاء</option>
+              <option>السليمانية</option><option>كركوك</option><option>بابل</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="reg-name">اسم المدير <span class="req">*</span></label>
+            <input type="text" id="reg-name" name="full_name" required placeholder="الاسم الكامل">
+          </div>
+          <div class="field">
+            <label for="reg-phone">رقم الهاتف</label>
+            <input type="tel" id="reg-phone" name="phone" placeholder="0770xxxxxxx">
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="reg-username">اسم المستخدم <span class="req">*</span></label>
+            <input type="text" id="reg-username" name="username" required autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="company_admin">
+          </div>
+          <div class="field">
+            <label for="reg-password">كلمة المرور <span class="req">*</span></label>
+            <input type="password" id="reg-password" name="password" required minlength="6" autocomplete="new-password" placeholder="6 أحرف على الأقل">
+          </div>
+        </div>
+        <div id="reg-api-error" class="form-alert" role="alert" hidden></div>
+        <button type="submit" class="btn btn-primary btn-block">إنشاء حساب الشركة والبدء فوراً</button>
+      </form>
+    </div>
+
+    <aside class="auth-features" aria-label="مميزات منصة دَوامي">
+      <div class="auth-feat-badge">نظام سحابي متكامل للسوق العراقي</div>
+      <h2>كل ما تحتاجه لإدارة الحضور والبصمة والرواتب في منصة واحدة</h2>
+      <ul class="auth-feat-list">
+        <li>مراقبة فورية للبصمات عبر الفروع مع بث لحظي مباشر</li>
+        <li>جاهز للربط مع أجهزة <strong>TIMY</strong> و<strong>ZKTeco</strong> عبر بروتوكول ADMS</li>
+        <li>شفتات ثابتة ومتغيرة ومناوبات ليلية مع حساب التأخير والإضافي تلقائياً</li>
+        <li>إدارة الإجازات والسلف والإجراءات والرواتب بالدينار العراقي (IQD)</li>
+        <li>استيراد وتصدير Excel مع تقارير شهرية وتفصيلية جاهزة للطباعة</li>
+      </ul>
+    </aside>
+  </main>
+
+  <!-- Main App Shell -->
+  <div id="app-shell" class="app-shell" hidden>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="القائمة الرئيسية">
+      <div class="sidebar-header">
+        <div class="brand-mark brand-mark-sm" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="currentColor"/>
+            <path d="M18 8C12.48 8 8 12.48 8 18s4.48 10 10 10 10-4.48 10-10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M18 12.5V18l4 2.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="25.5" cy="10.5" r="3" fill="#5eead4"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>دَوامي</strong>
+          <span>إدارة الحضور السحابي</span>
+        </div>
+        <button type="button" id="sidebar-close" class="icon-btn mobile-only" aria-label="إغلاق القائمة">✕</button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-group-label">الرئيسية والمتابعة</div>
+        <a href="#dashboard" class="nav-link" data-route="dashboard">
+          <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+          <span>المراقبة الفورية</span>
+        </a>
+        <a href="#attendance" class="nav-link" data-route="attendance">
+          <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h5v5H7v-5z"/></svg>
+          <span>سجل الحضور اليومي</span>
+        </a>
+
+        <div class="nav-group-label">الهيكل والجدولة</div>
+        <a href="#employees" class="nav-link" data-route="employees">
+          <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          <span>الموظفون والفروع</span>
+        </a>
+        <a href="#shifts" class="nav-link" data-route="shifts">
+          <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+          <span>الشفتات والدوام</span>
+        </a>
+        <a href="#devices" class="nav-link" data-route="devices">
+          <svg viewBox="0 0 24 24"><path d="M17.81 4.47c-.08 0-.16-.02-.23-.06C15.66 3.42 14 3 12.01 3c-1.98 0-3.86.47-5.57 1.41-.24.13-.54.04-.68-.2-.13-.24-.04-.55.2-.68C7.82 2.52 9.86 2 12.01 2c2.13 0 3.99.47 6.03 1.52.25.13.34.43.21.67-.09.18-.26.28-.44.28zM12 7c-2.5 0-4.63 1.07-6.11 2.77-.18.2-.49.23-.7.05-.2-.18-.23-.49-.05-.7C6.81 7.19 9.24 6 12 6s5.19 1.19 6.86 3.12c.18.21.15.52-.05.7-.1.09-.22.13-.33.13-.14 0-.27-.06-.37-.17C16.63 8.07 14.5 7 12 7zm0 4c-1.66 0-3 1.34-3 3v3c0 1.66 1.34 3 3 3s3-1.34 3-3v-3c0-1.66-1.34-3-3-3z"/></svg>
+          <span>أجهزة البصمة</span>
+        </a>
+
+        <div class="nav-group-label">العمليات والمالية</div>
+        <a href="#leaves" class="nav-link" data-route="leaves">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-2 15l-4-4 1.41-1.41L12 14.17l4.59-4.58L18 11l-6 6zm1-8V3.5L18.5 9H13z"/></svg>
+          <span>الإجازات والموافقات</span>
+          <span class="nav-badge" id="nav-pending-leaves" hidden>0</span>
+        </a>
+        <a href="#payroll" class="nav-link" data-route="payroll">
+          <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+          <span>السلف والرواتب</span>
+        </a>
+        <a href="#reports" class="nav-link" data-route="reports">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+          <span>التقارير والطباعة</span>
+        </a>
+
+        <div class="nav-group-label">النظام والصلاحيات</div>
+        <a href="#settings" class="nav-link" data-route="settings">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+          <span>المستخدمون والشركات</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="user-avatar" id="user-avatar">م</div>
+          <div class="user-meta">
+            <strong id="user-full-name">—</strong>
+            <span id="user-role-label">—</span>
+          </div>
+          <button type="button" id="logout-btn" class="icon-btn" title="تسجيل الخروج" aria-label="تسجيل الخروج">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-start">
+          <button type="button" id="sidebar-toggle" class="icon-btn mobile-only" aria-label="فتح القائمة">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+          </button>
+          <div>
+            <h1 id="page-title" class="page-title">المراقبة الفورية</h1>
+            <p id="page-subtitle" class="page-subtitle">متابعة حضور وانصراف الموظفين بشكل لحظي</p>
+          </div>
+        </div>
+
+        <div class="topbar-end">
+          <div id="company-switcher-wrap" class="company-chip" hidden>
+            <label for="company-switcher" class="visually-hidden">اختيار الشركة</label>
+            <select id="company-switcher" class="company-select"></select>
+          </div>
+          <span id="active-company-badge" class="company-badge"></span>
+          <span id="live-status" class="live-indicator" title="حالة الاتصال اللحظي">
+            <span class="live-dot"></span>
+            <span class="live-text">مباشر</span>
+          </span>
+          <button type="button" id="notif-btn" class="icon-btn notif-btn" popovertarget="notif-popover" aria-label="الإشعارات">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+            <span id="notif-dot" class="notif-dot" hidden></span>
+          </button>
+          <button type="button" id="theme-toggle" class="icon-btn" aria-label="تبديل الوضع الليلي" title="الوضع الفاتح / الداكن">
+            <svg id="theme-icon" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Notifications Popover -->
+      <div id="notif-popover" popover class="notif-popover">
+        <div class="notif-header">
+          <strong>الإشعارات والتنبيهات</strong>
+          <button type="button" id="notif-read-all" class="link-btn">تعليم الكل كمقروء</button>
+        </div>
+        <div id="notif-list" class="notif-list"></div>
+      </div>
+
+      <!-- Print Letterhead (visible only on print) -->
+      <div class="print-header">
+        <div>
+          <strong id="print-company-name">دَوامي لإدارة الحضور والموارد البشرية</strong>
+          <div id="print-report-title">تقرير رسمي</div>
+        </div>
+        <div id="print-date"></div>
+      </div>
+
+      <main id="view-root" class="view-root" aria-live="polite"></main>
+    </div>
+  </div>
+
+  <!-- Reusable Native Modal Dialog -->
+  <dialog id="app-dialog" closedby="any" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <h2 id="dialog-title">نافذة</h2>
+        <button type="button" class="icon-btn" id="dialog-close-btn" aria-label="إغلاق">✕</button>
+      </div>
+      <div id="dialog-body" class="dialog-body"></div>
+    </div>
+  </dialog>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
